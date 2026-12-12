@@ -205,6 +205,7 @@ gitleaks_docker_args=(
 if [[ -f "${SOURCE_ROOT}/.git" ]]; then
 	gitleaks_docker_args+=(-v "${git_common_dir}:${git_common_dir}:ro")
 fi
+"${BUILDER_ROOT}/scripts/docker-pull-retry.sh" "${GITLEAKS_IMAGE}"
 docker run \
 	"${gitleaks_docker_args[@]}" \
 	"${GITLEAKS_IMAGE}" \

@@ -273,6 +273,7 @@ ensure_platform_support() {
 	fi
 
 	if [[ -n "${binfmt_arch}" ]]; then
+		"${SCRIPT_DIR}/docker-pull-retry.sh" "${BINFMT_IMAGE}"
 		docker run --privileged --rm "${BINFMT_IMAGE}" --install "${binfmt_arch}" >/dev/null
 		if probe_platform_support "${arch}" "${image}"; then
 			mark_platform_support_verified "${arch}"
@@ -441,6 +442,9 @@ run_deb_test() {
 	require_artifact "${tarball_file}"
 	verify_artifact_checksum "${package_file}"
 	verify_artifact_checksum "${tarball_file}"
+	# A registry error must not fail the test on its own. Pull the image
+	# with a bounded retry before the first docker run.
+	"${SCRIPT_DIR}/docker-pull-retry.sh" --platform="${platform}" "${image}"
 	ensure_platform_support "${arch}" "${image}"
 
 	echo "==> ${distro}/${channel}/${arch}"
@@ -547,6 +551,9 @@ run_rpm_test() {
 	require_artifact "${tarball_file}"
 	verify_artifact_checksum "${package_file}"
 	verify_artifact_checksum "${tarball_file}"
+	# A registry error must not fail the test on its own. Pull the image
+	# with a bounded retry before the first docker run.
+	"${SCRIPT_DIR}/docker-pull-retry.sh" --platform="${platform}" "${image}"
 	ensure_platform_support "${arch}" "${image}"
 
 	echo "==> fedora/${channel}/${arch}"

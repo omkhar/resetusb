@@ -284,6 +284,14 @@ require_literal ".clusterfuzzlite/Dockerfile" \
 # shellcheck disable=SC2016
 require_literal "scripts/test-package-integration.sh" \
 	'-v "${SCRIPT_DIR}/apt-get-retry.sh":/usr/local/bin/apt-get-retry:ro'
+# A registry error must not fail CI on its own. docker run pulls a missing
+# image one time without a retry, so the scripts pull each registry image
+# with a bounded retry first.
+for path in \
+	"scripts/test-package-integration.sh" \
+	"scripts/release-preflight.sh"; do
+	require_literal "${path}" "/docker-pull-retry.sh\" "
+done
 
 require_literal_after \
 	".github/workflows/build-test.yml" \
