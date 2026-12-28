@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: "daily"
     cooldown:
-      default-days: 7
+      default-days: 5
     groups:
       codeql-action:
         patterns:
@@ -17,11 +17,11 @@ updates:
     schedule:
       interval: "daily"
     cooldown:
-      default-days: 7
+      default-days: 5
 
   - package-ecosystem: "docker"
     directory: "/.clusterfuzzlite"
     schedule:
       interval: "daily"
     cooldown:
-      default-days: 7
+      default-days: 5

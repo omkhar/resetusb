@@ -1,3 +1,5 @@
+# The Dependabot cooldown is 5 days. The zizmor default is 7 days.
+#
 # Scoped audit exception.
 #
 # zizmor v0.6.3 recommends the dedicated "$/..." self-repository syntax for
@@ -5,6 +7,9 @@
 # release) rejects that syntax, so the repository keeps the "./..." form.
 # Remove this exception when actionlint accepts the dedicated syntax.
 rules:
+  dependabot-cooldown:
+    config:
+      days: 5
   self-repository:
     ignore:
       - release.yml
