@@ -1,7 +1,5 @@
 # resetusb
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/omkhar/resetusb/badge)](https://scorecard.dev/viewer/?uri=github.com/omkhar/resetusb)
-
 `resetusb` resets USB devices on Linux through `libusb`.
 Use it during recovery or maintenance when a device does not respond.
 It asks `libusb` to do a USB port reset for each open device.
