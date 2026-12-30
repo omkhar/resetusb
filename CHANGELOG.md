@@ -7,6 +7,7 @@ This document uses ASD-STE100 Simplified Technical English.
 - `build-binaries.yml` publishes a signed `build-*` prerelease when a `main` commit changes a shipped input.
 - Each prerelease contains Debian packages for `amd64`, `arm64`, and `armhf`, Linux tarballs, `SHA256SUMS`, and Sigstore bundles.
 - The release security contract also checks the cosign pin in `build-binaries.yml`.
+- The Scorecard workflow does not publish its results. It continues to upload them to GitHub code scanning.
 
 ## v2.0.16
 
