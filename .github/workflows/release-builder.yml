@@ -29,6 +29,7 @@ permissions: {}
 jobs:
   release-build:
     name: release-build
+    if: ${{ github.repository == 'omkhar/resetusb' }}
     runs-on: ubuntu-24.04
     outputs:
       primary_artifacts: ${{ steps.manifest.outputs.primary_artifacts }}
