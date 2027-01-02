@@ -214,6 +214,7 @@ Verify Sigstore provenance (keyless):
 cosign verify-blob \
   --bundle resetusb-vMAJOR.MINOR.PATCH-ubuntu-amd64.deb.sigstore.json \
   --certificate-identity-regexp '^https://github\.com/omkhar/resetusb/\.github/workflows/release-builder\.yml@refs/tags/vMAJOR\.MINOR\.PATCH$' \
+  --certificate-github-workflow-repository omkhar/resetusb \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   resetusb-vMAJOR.MINOR.PATCH-ubuntu-amd64.deb
 ```
@@ -224,6 +225,7 @@ Verify the builder-signed release manifest:
 cosign verify-blob \
   --bundle resetusb-vMAJOR.MINOR.PATCH-release-manifest.json.sigstore.json \
   --certificate-identity-regexp '^https://github\.com/omkhar/resetusb/\.github/workflows/release-builder\.yml@refs/tags/vMAJOR\.MINOR\.PATCH$' \
+  --certificate-github-workflow-repository omkhar/resetusb \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   resetusb-vMAJOR.MINOR.PATCH-release-manifest.json
 ```
